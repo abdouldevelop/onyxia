@@ -1,0 +1,4 @@
+services:
+  keycloak:
+    volumes:
+      - /opt/onyxia/anstat/identity-theme/anstat:/opt/keycloak/themes/anstat:ro

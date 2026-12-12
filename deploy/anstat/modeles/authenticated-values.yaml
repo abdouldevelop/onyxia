@@ -1,0 +1,25 @@
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - host: onyxia.example.com
+api:
+  env:
+    authentication.mode: openidconnect
+    oidc.issuer-uri: https://auth.onyxia.example.com/realms/datalab
+    oidc.clientID: onyxia
+    oidc.audience: onyxia-api
+    oidc.username-claim: preferred_username
+  regions:
+    - id: vps-38
+      name: Onyxia
+      services:
+        type: KUBERNETES
+        singleNamespace: false
+        expose:
+          domain: lab.onyxia.example.com
+          ingressClassName: traefik
+
+web:
+  env:
+    OIDC_DISABLE_DPOP: "true"

@@ -1,0 +1,93 @@
+:root {
+  --anstat-green: #215741;
+  --anstat-ink: #162a22;
+  --anstat-border: #d6e0da;
+  --anstat-accent: #e98219;
+}
+html, body, .keycloak-bg {
+  background: #fff !important;
+  color: var(--anstat-ink);
+  color-scheme: light;
+}
+#kc-header {
+  margin-block: clamp(1rem, 5vh, 2.75rem) 1rem;
+}
+#kc-header-wrapper {
+  width: min(236px, 68vw);
+  height: 94px;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  background: url('../img/anstat.png') center / contain no-repeat;
+}
+#kc-header-wrapper, #kc-header-wrapper * {
+  color: transparent !important;
+  text-shadow: none !important;
+}
+.login-pf-page .card-pf,
+.pf-v5-c-login__main, .pf-v6-c-login__main {
+  width: min(100% - 2rem, 460px);
+  margin-inline: auto;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid var(--anstat-border);
+  border-top: 3px solid var(--anstat-accent);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgb(22 42 34 / 8%);
+}
+.pf-v5-c-login__main::before, .pf-v6-c-login__main::before {
+  display: none;
+}
+#kc-page-title {
+  color: var(--anstat-ink);
+  font-size: clamp(1.3rem, 4vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+#kc-form-login label { color: var(--anstat-ink); }
+#kc-form-login input[type=text],
+#kc-form-login input[type=password],
+#kc-form-login input[type=email] {
+  min-height: 46px;
+  background: #fff;
+}
+#kc-form-login [data-password-toggle],
+#kc-form-login [id^=password-show] { min-width: 44px; min-height: 44px; }
+#kc-login {
+  min-height: 46px;
+  width: 100%;
+  border-radius: 9px;
+  background: var(--anstat-green);
+  border-color: var(--anstat-green);
+  color: #fff;
+  font-weight: 600;
+}
+#kc-login:hover { background: #173f30; }
+#kc-form-login :is(input, button, a):focus-visible {
+  outline: 2px solid var(--anstat-green);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  #kc-header-wrapper { height: 76px; }
+  .pf-v5-c-login__main-header, .pf-v5-c-login__main-body,
+  .pf-v6-c-login__main-header, .pf-v6-c-login__main-body { padding-inline: 1.25rem; }
+}
+/* Keycloak's default PatternFly header draws a second border. */
+.pf-v5-c-login__main-header, .pf-v6-c-login__main-header { border-top: 0 !important; }
+
+/* Includes the profile and password forms opened by an invitation. */
+#kc-content :is(button,input)[type="submit"]:not(:disabled):not([aria-disabled="true"]):not(.pf-m-secondary):not(.pf-m-danger) {
+  min-height: 44px;
+  border: 1px solid var(--anstat-green);
+  border-radius: 9px;
+  background: var(--anstat-green);
+  color: #fff;
+  font-weight: 600;
+}
+#kc-content :is(button,input)[type="submit"]:not(:disabled):not(.pf-m-secondary):not(.pf-m-danger):hover {
+  background: #173f30;
+}
+#kc-content :is(button,input)[type="submit"]:focus-visible {
+  outline: 2px solid var(--anstat-green);
+  outline-offset: 3px;
+}

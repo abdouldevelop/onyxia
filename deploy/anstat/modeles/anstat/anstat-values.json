@@ -1,0 +1,48 @@
+{
+  "web": {
+    "env": {
+      "HEADER_LOGO": "{\"light\": \"%PUBLIC_URL%/anstat/logo.png\", \"dark\": \"%PUBLIC_URL%/anstat/logo-dark.svg\"}",
+      "HEADER_HIDE_ONYXIA": "true",
+      "HEADER_TEXT_BOLD": "",
+      "HEADER_TEXT_FOCUS": "ANStat",
+      "HOMEPAGE_LOGO": "false",
+      "FAVICON": "%PUBLIC_URL%/anstat/favicon.svg",
+      "TAB_TITLE": "ANStat | Espace d’analyse",
+      "SOCIAL_MEDIA_TITLE": "ANStat | Espace d’analyse",
+      "SOCIAL_MEDIA_DESCRIPTION": "Espace de travail pour l’analyse statistique et la science des données.",
+      "SOCIAL_MEDIA_IMAGE": "%PUBLIC_URL%/anstat/logo.png",
+      "HOMEPAGE_HERO_TEXT": "{\"fr\": \"Des données aux décisions\", \"en\": \"From data to decisions\"}",
+      "HOMEPAGE_HERO_TEXT_AUTHENTICATED": "{\"fr\": \"Bienvenue, **%USER_FIRSTNAME%**\", \"en\": \"Welcome, **%USER_FIRSTNAME%**\"}",
+      "HOMEPAGE_BELOW_HERO_TEXT": "{\"fr\": \"L’espace d’analyse de l’ANStat. Explorez vos données, construisez des analyses reproductibles et lancez RStudio ou Jupyter en quelques clics.\", \"en\": \"The ANStat analysis workspace. Explore data, build reproducible analyses and launch RStudio or Jupyter in a few clicks.\"}",
+      "HOMEPAGE_MAIN_ASSET": "%PUBLIC_URL%/anstat/apercu.svg",
+      "HEADER_LINKS": "[{\"label\": {\"fr\": \"Site de l’ANStat\", \"en\": \"ANStat website\"}, \"url\": \"https://anstat.ci/\", \"icon\": \"Language\"}]",
+      "PALETTE_OVERRIDE_LIGHT": "{\"focus\": {\"main\": \"#215741\", \"light\": \"#2E6A50\", \"light2\": \"#DDEDE4\"}, \"light\": {\"main\": \"#F4F8F5\", \"light\": \"#FFFFFF\", \"greyVariant1\": \"#E5EEE8\", \"greyVariant2\": \"#C9D8CF\", \"greyVariant4\": \"#52635A\"}}",
+      "PALETTE_OVERRIDE_DARK": "{\"focus\": {\"main\": \"#FFAD52\", \"light\": \"#FFC17C\", \"light2\": \"#FFE0B8\"}, \"dark\": {\"main\": \"#000000\", \"light\": \"#171717\", \"greyVariant1\": \"#101010\", \"greyVariant2\": \"#505050\", \"greyVariant3\": \"#B8B8B8\", \"greyVariant4\": \"#DCDCDC\"}}",
+      "HOMEPAGE_CARDS": "[{\"pictogram\": \"%PUBLIC_URL%/pictograms/service.svg\", \"title\": {\"fr\": \"Outils d’analyse\", \"en\": \"Analysis tools\"}, \"description\": {\"fr\": \"Lancez RStudio ou Jupyter depuis le catalogue et choisissez les ressources adaptées à votre travail.\", \"en\": \"Launch RStudio or Jupyter from the catalog and choose resources that suit your work.\"}, \"button\": {\"label\": {\"fr\": \"Voir le catalogue\", \"en\": \"Browse the catalog\"}, \"url\": \"/catalog\"}}, {\"pictogram\": \"%PUBLIC_URL%/pictograms/community.svg\", \"title\": {\"fr\": \"Statistiques nationales\", \"en\": \"National statistics\"}, \"description\": {\"fr\": \"Retrouvez les publications, les indicateurs et les ressources statistiques de l’ANStat.\", \"en\": \"Find ANStat publications, indicators and statistical resources.\"}, \"button\": {\"label\": {\"fr\": \"Consulter le site de l’ANStat\", \"en\": \"Visit the ANStat website\"}, \"url\": \"https://anstat.ci/\"}}]",
+      "ENABLED_LANGUAGES": "fr,en",
+      "CUSTOM_HTML_HEAD": "<script>\n(function () {\n  var key = \"anstat.locale.initialized.v1\";\n  try {\n    if (localStorage.getItem(key)) return;\n    var url = new URL(window.location.href);\n    if (!url.searchParams.has(\"lang\")) {\n      url.searchParams.set(\"lang\", \"fr\");\n      history.replaceState(history.state, \"\", url);\n    }\n    localStorage.setItem(key, \"1\");\n  } catch (_) {}\n})();\n</script>\n<link rel=\"stylesheet\" href=\"%PUBLIC_URL%/anstat/accueil-v5.css\">",
+      "HOMEPAGE_CALL_TO_ACTION_BUTTON": "{\"label\": {\"fr\": \"Explorer le catalogue\", \"en\": \"Explore the catalog\"}, \"url\": \"/catalog\"}",
+      "HOMEPAGE_CALL_TO_ACTION_BUTTON_AUTHENTICATED": "{\"label\": {\"fr\": \"Retrouver mes services\", \"en\": \"Open my services\"}, \"url\": \"/my-services\"}"
+    },
+    "extraVolumes": [
+      {
+        "name": "anstat-assets",
+        "configMap": {
+          "name": "anstat-assets-v5"
+        }
+      }
+    ],
+    "extraVolumeMounts": [
+      {
+        "name": "anstat-assets",
+        "mountPath": "/usr/share/nginx/html/anstat",
+        "readOnly": true
+      }
+    ],
+    "startupProbe": {
+      "enabled": true,
+      "failureThreshold": 24,
+      "periodSeconds": 5
+    }
+  }
+}

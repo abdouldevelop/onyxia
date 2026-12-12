@@ -1,0 +1,27 @@
+body {
+  background: radial-gradient(ellipse at 80% 12%, #285c48 0, #153b2d 44%, #0e2920 100%) fixed !important;
+}
+#kc-header-wrapper {
+  width: min(280px, 72vw);
+  min-height: 108px;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: transparent;
+  background: #fff url('../img/anstat.png') center / 88% auto no-repeat;
+  border-radius: 16px;
+}
+#kc-header { margin-block: clamp(1.25rem, 6vh, 3rem) 1.5rem; }
+.login-pf-page .card-pf,
+.pf-v5-c-login__main, .pf-v6-c-login__main {
+  border-top: 4px solid #f39223;
+  border-radius: 16px;
+}
+#kc-login {
+  min-height: 44px;
+  background: #215741;
+  color: #fff;
+  border-color: #215741;
+}
+#kc-login:hover { background: #174531; }
+#kc-login:focus-visible { outline: 3px solid #ad4b08; outline-offset: 3px; }

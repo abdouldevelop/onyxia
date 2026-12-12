@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-labelledby="title">
+<title id="title">Visualisation de données statistiques</title>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#88b39b" stroke-opacity=".23"/></pattern></defs>
+<rect x="14" y="14" width="532" height="392" rx="33" fill="#12362a"/>
+<rect x="14" y="14" width="532" height="392" rx="33" fill="url(#grid)"/>
+<rect x="60" y="57" width="202" height="36" rx="18" fill="#285442"/>
+<circle cx="83" cy="75" r="5" fill="#f39223"/>
+<text x="99" y="80" fill="#f4f8f5" font-size="13" font-weight="600" letter-spacing="1.6" font-family="system-ui,sans-serif">SCIENCE DES DONNÉES</text>
+<path d="M73 315 H490 M73 267 H490 M73 219 H490 M73 171 H490 M73 123 H490" stroke="#6b9b85" stroke-opacity=".45" stroke-dasharray="3 6"/>
+<path d="M94 315V265h46v50m33 0v-82h46v82m33 0V204h46v111m33 0V169h46v146m33 0V139h46v176" fill="#6da388"/>
+<path d="M117 252l79-28 79-49 79 13 79-65" fill="none" stroke="#f39223" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#f39223"><circle cx="117" cy="252" r="6"/><circle cx="196" cy="224" r="6"/><circle cx="275" cy="175" r="6"/><circle cx="354" cy="188" r="6"/><circle cx="433" cy="123" r="6"/></g>
+<path d="M95 352h94m20 0h62m20 0h114" fill="none" stroke="#88b39b" stroke-opacity=".64" stroke-width="5" stroke-linecap="round"/>
+</svg>

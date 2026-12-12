@@ -1,0 +1,133 @@
+:root {
+  --anstat-ink: #172821;
+  --anstat-muted: #4f6358;
+  --anstat-paper: #fff;
+  --anstat-line: #e1e9e3;
+  --anstat-mist: #f3f7f3;
+  --anstat-green: #215741;
+  --anstat-orange: #ef8b23;
+}
+:root:has(header img[src*="logo-dark"]), :root:has(header svg[class*="BrandHeaderSection-logo"]) {
+  --anstat-ink: #eef6f0;
+  --anstat-muted: #bed0c4;
+  --anstat-paper: #18342a;
+  --anstat-line: #3b594a;
+  --anstat-mist: #132c23;
+}
+header a[class*="BrandHeaderSection-root"] { min-height: 56px; }
+header [class*="BrandHeaderSection-logoContainer"] {
+  width: auto !important;
+  height: auto !important;
+  padding: 4px clamp(10px, 1.8vw, 28px);
+  flex: 0 0 auto;
+}
+header [class*="BrandHeaderSection-logoContainer"] img,
+header [class*="BrandHeaderSection-logoContainer"] svg {
+  display: block;
+  width: clamp(145px, 17vw, 222px) !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: 68px;
+  object-fit: contain;
+}
+header [class*="BrandHeaderSection-textContainer"] {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#page-container-home [class*="Home-root"] {
+  --gutter: clamp(12px, 2vw, 32px);
+  box-sizing: border-box;
+  width: min(100%, 1450px);
+  min-height: 0 !important;
+  margin-inline: auto !important;
+  padding: var(--gutter) !important;
+  gap: clamp(14px, 1.7vw, 24px) !important;
+}
+#page-container-home [class$="Home-hero"] {
+  position: relative;
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(28px, 4.5vw, 68px) !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+  border: 1px solid var(--anstat-line);
+  border-radius: clamp(18px, 2.5vw, 32px);
+  background: radial-gradient(ellipse at 92% 5%, var(--anstat-mist), transparent 65%), var(--anstat-paper);
+  color: var(--anstat-ink);
+  overflow: hidden;
+}
+#page-container-home [class*="Home-heroTextWrapper"] { width: 100% !important; max-width: 36rem; }
+#page-container-home [class*="Home-heroTextWrapper"]::before {
+  content: "ANStat";
+  display: block;
+  width: max-content;
+  margin-bottom: 1rem;
+  padding: .28rem .65rem;
+  color: var(--anstat-ink);
+  background: var(--anstat-mist);
+  border: 1px solid var(--anstat-line);
+  border-radius: 999px;
+  font: 600 .78rem/1.3 system-ui, sans-serif;
+  letter-spacing: .06em;
+}
+#page-container-home h1 {
+  color: var(--anstat-ink) !important;
+  font: 650 clamp(2rem, 4.2vw, 3.85rem)/1.04 system-ui, sans-serif;
+  letter-spacing: -.055em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+#page-container-home h1 strong { font-weight: inherit; }
+#page-container-home [class*="Home-heroSubtitle"] {
+  color: var(--anstat-muted) !important;
+  font: 400 clamp(.99rem, 1.2vw, 1.13rem)/1.6 system-ui, sans-serif;
+  margin: 0 0 1.35rem;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+#page-container-home [class*="Home-heroTextWrapper"] a:is([href="/catalog"],[href="/my-services"]) {
+  min-height: 44px;
+  padding-inline: 1.1rem;
+  background: var(--anstat-green) !important;
+  border: 1px solid var(--anstat-green) !important;
+  color: #fff !important;
+  border-radius: 999px;
+}
+#page-container-home [class*="Home-heroTextWrapper"] a:hover { background: #184432 !important; }
+#page-container-home [class*="Home-mainAsset"] {
+  display: block;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 540px;
+  min-width: 0;
+  justify-self: center;
+}
+#page-container-home [class*="Home-cardsWrapper"] {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 0 !important;
+  gap: clamp(12px, 1.5vw, 22px) !important;
+}
+#page-container-home [class*="Home-cardsWrapper"] > * {
+  border: 1px solid var(--anstat-line);
+  border-radius: 20px;
+  box-shadow: none !important;
+}
+#page-container-home :is(a,button):focus-visible { outline: 2px solid #d4781c; outline-offset: 3px; }
+@media (max-width: 840px) {
+  #page-container-home [class$="Home-hero"] { grid-template-columns: 1fr; }
+  #page-container-home [class*="Home-mainAsset"] { max-width: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-container-home [class*="Home-mainAsset"] { animation: none !important; transition: none !important; }
+}

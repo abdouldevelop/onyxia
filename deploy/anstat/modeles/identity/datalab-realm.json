@@ -1,0 +1,25 @@
+{
+ "realm":"datalab",
+ "enabled":true,
+ "sslRequired":"external",
+ "registrationAllowed":false,
+ "resetPasswordAllowed":false,
+ "bruteForceProtected":true,
+ "clients":[{
+   "clientId":"onyxia",
+   "enabled":true,
+   "protocol":"openid-connect",
+   "publicClient":true,
+   "standardFlowEnabled":true,
+   "directAccessGrantsEnabled":false,
+   "redirectUris":["https://onyxia.example.com/"],
+   "webOrigins":["https://onyxia.example.com"],
+   "attributes":{"pkce.code.challenge.method":"S256"},
+   "protocolMappers":[{
+     "name":"Onyxia API audience",
+     "protocol":"openid-connect",
+     "protocolMapper":"oidc-audience-mapper",
+     "config":{"included.custom.audience":"onyxia-api","id.token.claim":"false","access.token.claim":"true"}
+   }]
+ }]
+}
