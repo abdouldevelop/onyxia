@@ -242,32 +242,22 @@ kube -n kube-system rollout restart deployment/coredns
 kube -n kube-system rollout status deployment/coredns --timeout=180s
 printf 'api:\n  hostAliases:\n    - ip: "%s"\n      hostnames: ["%s"]\n' "$gateway" "$auth" > gateway-values.yaml
 kube create namespace onyxia --dry-run=client -o yaml | kube apply -f -
-# kubectl lit les fichiers sur l’hôte. Seul le manifeste passe au cluster.
 bin/helm repo add onyxia https://inseefrlab.github.io/onyxia --force-update
 bin/helm repo update
-python3 - <<'PYTHON' | kube apply --server-side -f -
-import json
-from base64 import b64encode
-from pathlib import Path
-
-assets = {
-    item.name: b64encode(item.read_bytes()).decode("ascii")
-    for item in Path("anstat/portal").iterdir() if item.is_file()
-}
-print(json.dumps({
-    "apiVersion": "v1", "kind": "ConfigMap",
-    "metadata": {"name": "anstat-assets-v5", "namespace": "onyxia"},
-    "binaryData": assets,
-}))
-PYTHON
+helm_values=(-f authenticated-values.yaml -f gateway-values.yaml)
+if bin/helm status onyxia -n onyxia >/dev/null 2>&1; then
+  # Une reprise ou un renouvellement conserve les réglages déjà appliqués.
+  helm_values+=(--reuse-values)
+fi
 bin/helm upgrade --install onyxia onyxia/onyxia -n onyxia --version 12.1.2 \
-  -f authenticated-values.yaml -f gateway-values.yaml -f anstat/anstat-values.json --wait --timeout 10m
+  "${helm_values[@]}" --wait --timeout 10m
 kube -n onyxia get pods,ingress
 curl -fsS --retry 12 --retry-all-errors --retry-delay 5 --max-time 10 \
   "https://$portal/api/public/healthcheck" -o /dev/null
-step 'Installation terminée'
+step 'Installation d’Onyxia terminée'
 printf 'Portail  https://%s/\nConsole Keycloak  https://%s/admin/\n' "$portal" "$auth"
 printf 'Compte administrateur initial  onyxia-admin\n'
 printf 'Mot de passe administrateur à récupérer localement, sous root, dans %s/identity/.env (ADMIN_PASSWORD).\n' "$destination"
 printf 'Créez un compte de recette dans le realm datalab, puis testez la connexion, RStudio et Jupyter.\n'
+printf 'Une fois le portail vérifié, appliquez la charte si souhaité avec sudo bash appliquer-charte-anstat.sh depuis le kit.\n'
 printf 'Le certificat générique nécessite une nouvelle validation DNS manuelle au renouvellement. Consultez le fichier LISEZ-MOI.md.\n'

@@ -3,7 +3,6 @@ import argparse
 import json
 from pathlib import Path
 import re
-import shutil
 
 SITES = ("onyxia-acme", "onyxia-auth", "onyxia-portal", "onyxia-lab")
 ORIGINAL_NAMES = (
@@ -32,11 +31,9 @@ def configure(source, target, portal, auth, lab):
 
     for name in ("identity", "nginx"):
         (target / name).mkdir(parents=True, exist_ok=True)
-    shutil.copytree(source / "anstat", target / "anstat", dirs_exist_ok=True)
     for relative_path in (
         "authenticated-values.yaml",
         "identity/compose.yaml",
-        "identity/compose.override.yaml",
         *(f"nginx/{name}" for name in SITES),
     ):
         (target / relative_path).write_text(render(relative_path))
@@ -46,19 +43,11 @@ def configure(source, target, portal, auth, lab):
         loginWithEmailAllowed=True,
         registrationEmailAsUsername=False,
         editUsernameAllowed=False,
-        internationalizationEnabled=True,
-        supportedLocales=["fr", "en"],
-        defaultLocale="fr",
-        loginTheme="anstat",
     )
     realm_file = target / "identity/datalab-realm.json"
     realm_file.write_text(json.dumps(realm, ensure_ascii=False, indent=2) + "\n")
     # Keycloak lit ces fichiers depuis un conteneur non privilégié.
     realm_file.chmod(0o644)
-    theme = target / "anstat/identity-theme/anstat"
-    theme.chmod(0o755)
-    for path in theme.rglob("*"):
-        path.chmod(0o755 if path.is_dir() else 0o644)
 
 
 if __name__ == "__main__":
